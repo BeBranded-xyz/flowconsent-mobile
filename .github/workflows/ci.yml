@@ -26,3 +26,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: ./scripts/check-fixtures-sync.sh
+  # Les apps démo doivent builder en continu : c'est l'UI d'exemple du cadrage,
+  # elle casse en silence sinon (aucun test ne la couvre).
+  demo-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew :demo-android:assembleDebug --console=plain
+  demo-ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      # L'écran SwiftUI de démo est une bibliothèque SPM : compilable sans
+      # projet Xcode ni simulateur (voir demo-ios/README.md).
+      - run: swift build --package-path demo-ios
