@@ -17,6 +17,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: swift test
+  # Les fixtures du contrat v1 sont vendorisées en plusieurs copies (tests
+  # Kotlin, tests Swift). Ce job échoue si les copies divergent entre elles ou
+  # de la source de vérité npm (@flowconsent/server-sdk) quand elle est
+  # publiée — cf. scripts/check-fixtures-sync.sh.
+  fixtures-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/check-fixtures-sync.sh
   # Les apps démo doivent builder en continu : c'est l'UI d'exemple du cadrage,
   # elle casse en silence sinon (aucun test ne la couvre).
   demo-android:

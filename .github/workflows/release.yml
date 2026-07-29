@@ -1,0 +1,80 @@
+# Release sur tag `vX.Y.Z` : publie flowconsent-core et flowconsent-android
+# sur Maven Central (Sonatype Central Portal). Le MÊME tag est la release SPM
+# côté iOS — rien à publier, SPM consomme le tag git directement ; le job
+# ios-tests valide seulement que le tag est consommable.
+#
+# Prérequis : les 4 secrets GitHub MAVEN_CENTRAL_USERNAME,
+# MAVEN_CENTRAL_PASSWORD, SIGNING_KEY, SIGNING_PASSWORD (procédure de
+# création pas à pas dans RELEASING.md). S'ils manquent, le workflow échoue
+# proprement au premier job, sans rien publier.
+name: Release
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  check-secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vérifier la présence des secrets de publication
+        env:
+          MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          missing=()
+          for name in MAVEN_CENTRAL_USERNAME MAVEN_CENTRAL_PASSWORD SIGNING_KEY SIGNING_PASSWORD; do
+            if [ -z "${!name:-}" ]; then
+              missing+=("$name")
+            fi
+          done
+          if [ "${#missing[@]}" -gt 0 ]; then
+            echo "::error::Secrets GitHub manquants : ${missing[*]}. Rien n'a été publié. Suivre RELEASING.md (compte Sonatype Central Portal, clé GPG, gh secret set), puis relancer ce workflow (Re-run) ou re-pousser le tag."
+            exit 1
+          fi
+          echo "Les 4 secrets de publication sont présents."
+
+  fixtures-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./scripts/check-fixtures-sync.sh
+
+  # Le tag est aussi la release SPM : il doit être vert côté Swift.
+  ios-tests:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test
+
+  publish-maven-central:
+    needs: [check-secrets, fixtures-sync, ios-tests]
+    runs-on: ubuntu-latest
+    env:
+      # Le build racine dérive la version du tag : v0.1.0 → 0.1.0.
+      FLOWCONSENT_SDK_VERSION: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Tests et build
+        run: ./gradlew :core:test :android:assembleRelease --console=plain
+      - name: Publier sur Maven Central (Central Portal)
+        env:
+          MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: ./gradlew publishAggregationToCentralPortal --console=plain
+      - name: Résumé
+        run: |
+          version="${FLOWCONSENT_SDK_VERSION#v}"
+          {
+            echo "## Release ${FLOWCONSENT_SDK_VERSION}"
+            echo ""
+            echo "- Maven : \`xyz.bebranded:flowconsent-core:${version}\` et \`xyz.bebranded:flowconsent-android:${version}\` uploadés sur le Central Portal."
+            echo "- Publication en mode USER_MANAGED : **valider le dépôt sur https://central.sonatype.com/publishing** pour le rendre public."
+            echo "- SPM : rien à publier, le tag \`${FLOWCONSENT_SDK_VERSION}\` est la release iOS (version exacte côté consommateur)."
+          } >> "$GITHUB_STEP_SUMMARY"
