@@ -11,4 +11,4 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '21' }
       - uses: gradle/actions/setup-gradle@v4
-      - run: gradle :core:test --console=plain
+      - run: ./gradlew :core:test :android:assembleRelease --console=plain
