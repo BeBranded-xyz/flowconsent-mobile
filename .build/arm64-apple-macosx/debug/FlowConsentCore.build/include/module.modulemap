@@ -1,0 +1,3 @@
+module FlowConsentCore {
+    header "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCore.build/include/FlowConsentCore-Swift.h"
+}
