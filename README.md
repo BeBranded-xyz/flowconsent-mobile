@@ -11,12 +11,20 @@ consentement**, pas d'UI imposée. Cadrage :
   `@flowconsent/server-sdk` : les deux passent le **même** jeu de fixtures
   (`core/src/test/resources/contract-fixtures/v1.json`, vendorisé depuis le
   paquet npm — ne jamais l'éditer ici).
-- `:android` *(phase 1b, à venir)* — stockage local (`flowconsent_consent`
+- **`:android`** — stockage local (`flowconsent_consent`
   dans SharedPreferences), preuve `POST /track`
   (`collectionMethod: mobile-sdk`), config distante `GET /config`
   (re-consentement par `config_hash`).
-- iOS *(phase 2)* — Swift Package, même spec, + `shouldRequestATT()`
-  (doctrine : RGPD d'abord, ATT seulement si marketing accepté).
+- **`FlowConsentCore`** (Swift Package, cible `FlowConsentCore`) — même
+  moteur en Swift pur, mêmes fixtures
+  (`Tests/FlowConsentCoreTests/Resources/v1.json`).
+- **`FlowConsent`** (Swift Package, cible `FlowConsent`) — façade iOS,
+  miroir de `:android` : stockage local (`flowconsent_consent` dans
+  UserDefaults), preuve `POST /track` (`collectionMethod: mobile-sdk`,
+  `platform: ios`), config distante `GET /config` (re-consentement par
+  `config_hash`), + doctrine ATT : `shouldRequestATT()` (RGPD d'abord, ATT
+  seulement si marketing accepté, prompt jamais déclenché par le SDK) et
+  `applyATTDenial()` (refus ATT ⇒ `marketing: false` local).
 
 ## Usage (cœur)
 
