@@ -1,0 +1,602 @@
+{
+  "builtTestProducts" : [
+    {
+      "binaryPath" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentPackageTests.xctest/Contents/MacOS/FlowConsentPackageTests",
+      "packagePath" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile",
+      "productName" : "FlowConsentPackageTests"
+    }
+  ],
+  "copyCommands" : {
+    "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsent_FlowConsentCoreTests.bundle/v1.json" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/Tests/FlowConsentCoreTests/Resources/v1.json"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsent_FlowConsentCoreTests.bundle/v1.json"
+        }
+      ]
+    }
+  },
+  "explicitTargetDependencyImportCheckingMode" : {
+    "none" : {
+
+    }
+  },
+  "generatedSourceTargetSet" : [
+
+  ],
+  "pluginDescriptions" : [
+
+  ],
+  "swiftCommands" : {
+    "C.FlowConsentCore-arm64-apple-macosx-debug.module" : {
+      "executable" : "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "fileList" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCore.build/sources",
+      "importPath" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/Sources/FlowConsentCore/ConsentContract.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCore.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "FlowConsentCore",
+      "moduleOutputPath" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/Modules/FlowConsentCore.swiftmodule",
+      "objects" : [
+        "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCore.build/ConsentContract.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx12.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCore.build/include/FlowConsentCore-Swift.h",
+        "-swift-version",
+        "5",
+        "-I",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-L",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-plugin-path",
+        "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "flowconsent_mobile"
+      ],
+      "outputFileMapPath" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCore.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCore.build/ConsentContract.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/Modules/FlowConsentCore.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/Sources/FlowConsentCore/ConsentContract.swift"
+      ],
+      "tempsPath" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCore.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.FlowConsentCoreTests-arm64-apple-macosx-debug.module" : {
+      "executable" : "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "fileList" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCoreTests.build/sources",
+      "importPath" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/Tests/FlowConsentCoreTests/ContractFixturesTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCoreTests.build/DerivedSources/resource_bundle_accessor.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"
+        },
+        {
+          "kind" : "virtual",
+          "name" : "<FlowConsentCoreTests-arm64-apple-macosx-debug.module-resources>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/Modules/FlowConsentCore.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCoreTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "FlowConsentCoreTests",
+      "moduleOutputPath" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/Modules/FlowConsentCoreTests.swiftmodule",
+      "objects" : [
+        "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCoreTests.build/ContractFixturesTests.swift.o",
+        "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCoreTests.build/resource_bundle_accessor.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx12.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-Xfrontend",
+        "-enable-cross-import-overlays",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE",
+        "-module-cache-path",
+        "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-swift-version",
+        "5",
+        "-I",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-L",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-plugin-path",
+        "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "flowconsent_mobile"
+      ],
+      "outputFileMapPath" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCoreTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCoreTests.build/ContractFixturesTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCoreTests.build/resource_bundle_accessor.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/Modules/FlowConsentCoreTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/Tests/FlowConsentCoreTests/ContractFixturesTests.swift",
+        "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCoreTests.build/DerivedSources/resource_bundle_accessor.swift"
+      ],
+      "tempsPath" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCoreTests.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.FlowConsentPackageTests-arm64-apple-macosx-debug.module" : {
+      "executable" : "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "fileList" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentPackageTests.build/sources",
+      "importPath" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentPackageTests.derived/runner.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/Modules/FlowConsentCoreTests.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentPackageTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "FlowConsentPackageTests",
+      "moduleOutputPath" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/Modules/FlowConsentPackageTests.swiftmodule",
+      "objects" : [
+        "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentPackageTests.build/runner.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx12.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-Xfrontend",
+        "-enable-cross-import-overlays",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentPackageTests.build/include/FlowConsentPackageTests-Swift.h",
+        "-I",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-L",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-plugin-path",
+        "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "flowconsent_mobile"
+      ],
+      "outputFileMapPath" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentPackageTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentPackageTests.build/runner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/Modules/FlowConsentPackageTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentPackageTests.derived/runner.swift"
+      ],
+      "tempsPath" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentPackageTests.build",
+      "wholeModuleOptimization" : false
+    }
+  },
+  "swiftFrontendCommands" : {
+
+  },
+  "swiftTargetScanArgs" : {
+    "FlowConsentCore" : [
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "-module-name",
+      "FlowConsentCore",
+      "-package-name",
+      "flowconsent_mobile",
+      "-c",
+      "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/Sources/FlowConsentCore/ConsentContract.swift",
+      "-I",
+      "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx12.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCore.build/include/FlowConsentCore-Swift.h",
+      "-swift-version",
+      "5",
+      "-I",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-L",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-plugin-path",
+      "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "flowconsent_mobile",
+      "-driver-use-frontend-path",
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+    ],
+    "FlowConsentCoreTests" : [
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "-module-name",
+      "FlowConsentCoreTests",
+      "-package-name",
+      "flowconsent_mobile",
+      "-c",
+      "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/Tests/FlowConsentCoreTests/ContractFixturesTests.swift",
+      "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCoreTests.build/DerivedSources/resource_bundle_accessor.swift",
+      "-I",
+      "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx12.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-Xfrontend",
+      "-enable-cross-import-overlays",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE",
+      "-module-cache-path",
+      "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-swift-version",
+      "5",
+      "-I",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-L",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-plugin-path",
+      "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "flowconsent_mobile",
+      "-driver-use-frontend-path",
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+    ],
+    "FlowConsentPackageTests" : [
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "-module-name",
+      "FlowConsentPackageTests",
+      "-package-name",
+      "flowconsent_mobile",
+      "-c",
+      "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentPackageTests.derived/runner.swift",
+      "-I",
+      "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx12.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-Xfrontend",
+      "-enable-cross-import-overlays",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentPackageTests.build/include/FlowConsentPackageTests-Swift.h",
+      "-I",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-L",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-plugin-path",
+      "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "flowconsent_mobile",
+      "-driver-use-frontend-path",
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+    ]
+  },
+  "targetDependencyMap" : {
+    "FlowConsentCore" : [
+
+    ],
+    "FlowConsentCoreTests" : [
+      "FlowConsentCore"
+    ],
+    "FlowConsentPackageTests" : [
+      "FlowConsentCoreTests",
+      "FlowConsentCore"
+    ]
+  },
+  "testDiscoveryCommands" : {
+
+  },
+  "testEntryPointCommands" : {
+    "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentPackageTests.derived/runner.swift" : {
+      "inputs" : [
+
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentPackageTests.derived/runner.swift"
+        }
+      ]
+    }
+  },
+  "traitConfiguration" : {
+    "default" : {
+
+    }
+  },
+  "writeCommands" : {
+    "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCore.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/Sources/FlowConsentCore/ConsentContract.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCore.build/sources"
+    },
+    "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCoreTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/Tests/FlowConsentCoreTests/ContractFixturesTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCoreTests.build/DerivedSources/resource_bundle_accessor.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCoreTests.build/sources"
+    },
+    "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentPackageTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentPackageTests.derived/runner.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentPackageTests.build/sources"
+    },
+    "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentPackageTests.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCore.build/ConsentContract.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCoreTests.build/ContractFixturesTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCoreTests.build/resource_bundle_accessor.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentPackageTests.build/runner.swift.o"
+        }
+      ],
+      "outputFilePath" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentPackageTests.product/Objects.LinkFileList"
+    },
+    "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt" : {
+      "alwaysOutOfDate" : true,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<swift-get-version>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+        }
+      ],
+      "outputFilePath" : "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"
+    }
+  }
+}

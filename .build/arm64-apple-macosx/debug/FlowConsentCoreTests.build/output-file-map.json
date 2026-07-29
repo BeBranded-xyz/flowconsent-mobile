@@ -1,0 +1,19 @@
+{
+  "": {
+    "swift-dependencies": "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCoreTests.build/primary.swiftdeps"
+  },
+  "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/Tests/FlowConsentCoreTests/ContractFixturesTests.swift": {
+    "dependencies": "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCoreTests.build/ContractFixturesTests.d",
+    "object": "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCoreTests.build/ContractFixturesTests.swift.o",
+    "swiftmodule": "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCoreTests.build/ContractFixturesTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCoreTests.build/ContractFixturesTests.swiftdeps",
+    "diagnostics": "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCoreTests.build/ContractFixturesTests.dia"
+  },
+  "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCoreTests.build/DerivedSources/resource_bundle_accessor.swift": {
+    "dependencies": "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCoreTests.build/resource_bundle_accessor.d",
+    "object": "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCoreTests.build/resource_bundle_accessor.swift.o",
+    "swiftmodule": "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCoreTests.build/resource_bundle_accessor~partial.swiftmodule",
+    "swift-dependencies": "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCoreTests.build/resource_bundle_accessor.swiftdeps",
+    "diagnostics": "/Users/maximekonzelmann/projects-dev/flowconsent-mobile/.build/arm64-apple-macosx/debug/FlowConsentCoreTests.build/resource_bundle_accessor.dia"
+  }
+}
