@@ -1,3 +1,11 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
 rootProject.name = "flowconsent-mobile"
 
 // :core est volontairement un module Kotlin/JVM pur, sans dépendance Android :
@@ -5,3 +13,4 @@ rootProject.name = "flowconsent-mobile"
 // server-sdk. Le module :android (à venir, phase 1b) n'ajoutera que le
 // stockage (SharedPreferences), la preuve (/track) et la config distante.
 include(":core")
+include(":android")
