@@ -47,3 +47,12 @@ gradle :core:test
 
 La règle : une fixture existante ne se modifie jamais. Un cas qui casse =
 une divergence de contrat entre runtimes, à corriger dans l'implémentation.
+La synchro des copies vendorisées est vérifiée en CI par
+`scripts/check-fixtures-sync.sh`.
+
+## Distribution
+
+Une release = un tag `vX.Y.Z`, qui pilote les deux canaux à la fois :
+Maven Central (`xyz.bebranded:flowconsent-core` /
+`xyz.bebranded:flowconsent-android`, via `release.yml`) et SPM (le tag
+lui-même). Procédure complète, prérequis et secrets : `RELEASING.md`.
