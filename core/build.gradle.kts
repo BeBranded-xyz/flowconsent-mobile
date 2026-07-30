@@ -53,7 +53,7 @@ publishing {
                         name = "BeBranded"
                         email = "max@bebranded.xyz"
                         organization = "BeBranded"
-                        organizationUrl = "https://bebranded.xyz"
+                        organizationUrl = "https://flowconsent.com"
                     }
                 }
                 scm {

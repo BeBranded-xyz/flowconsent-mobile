@@ -4,8 +4,8 @@ Une release = **un tag git `vX.Y.Z`**, et rien d'autre. Le même tag pilote les
 deux canaux :
 
 - **Maven Central** : le workflow `release.yml` se déclenche sur le tag,
-  builde, signe et uploade `xyz.bebranded:flowconsent-core` et
-  `xyz.bebranded:flowconsent-android` en version `X.Y.Z` (le `v` est retiré
+  builde, signe et uploade `com.flowconsent:flowconsent-core` et
+  `com.flowconsent:flowconsent-android` en version `X.Y.Z` (le `v` est retiré
   par le build racine).
 - **SPM (iOS)** : il n'y a **rien à publier** — SPM consomme le repo git
   directement, le tag `vX.Y.Z` *est* la release. Les consommateurs déclarent
@@ -22,14 +22,14 @@ un tag rouge côté iOS n'est publié nulle part.
 Les 4 secrets GitHub lus par `release.yml`. Tant qu'ils n'existent pas, le
 workflow échoue proprement au job `check-secrets` sans rien publier.
 
-### 1. Compte Sonatype Central Portal + namespace `xyz.bebranded`
+### 1. Compte Sonatype Central Portal + namespace `com.flowconsent`
 
 1. Créer un compte sur <https://central.sonatype.com/> (email
-   `max@bebranded.xyz`).
-2. Ajouter le namespace `xyz.bebranded` (Publish → Namespaces → Add
+   `max@flowconsent.com`).
+2. Ajouter le namespace `com.flowconsent` (Publish → Namespaces → Add
    Namespace). Sonatype demande de prouver la propriété du domaine
-   `bebranded.xyz` : poser le **record DNS TXT** indiqué (une clé de
-   vérification) sur la zone `bebranded.xyz` (Cloudflare), puis lancer la
+   `flowconsent.com` : poser le **record DNS TXT** indiqué (une clé de
+   vérification) sur la zone `flowconsent.com` (Cloudflare), puis lancer la
    vérification. C'est le même mécanisme que la vérification d'un domaine
    email.
 3. Une fois le namespace vérifié : générer un **token de publication**
@@ -45,7 +45,7 @@ Maven Central exige des artefacts signés (fichiers `.asc`).
 ```sh
 # Générer la clé (RSA 4096, sans expiration ou 2 ans, au choix) :
 gpg --full-generate-key
-# Identité : BeBranded <max@bebranded.xyz> ; choisir une passphrase et la garder.
+# Identité : BeBranded <max@flowconsent.com> ; choisir une passphrase et la garder.
 
 # Récupérer l'ID de la clé :
 gpg --list-secret-keys --keyid-format long
@@ -105,7 +105,7 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 ./gradlew publishToMavenLocal --console=plain
 ```
 
-Publie dans `~/.m2/repository/xyz/bebranded/…` en version `0.1.0-SNAPSHOT`
+Publie dans `~/.m2/repository/com/flowconsent/…` en version `0.1.0-SNAPSHOT`
 (aucun tag exact sur le commit → version de travail ; sur un commit taggé, la
 version du tag est reprise). Sans `SIGNING_KEY` dans l'environnement, les
 artefacts ne sont pas signés — c'est voulu, la signature n'est requise que
