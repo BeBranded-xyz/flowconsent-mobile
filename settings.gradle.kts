@@ -21,11 +21,11 @@ nmcpSettings {
         // publication possible, c'est le workflow release.yml qui les fournit.
         System.getenv("MAVEN_CENTRAL_USERNAME")?.let { username = it }
         System.getenv("MAVEN_CENTRAL_PASSWORD")?.let { password = it }
-        // USER_MANAGED : le dépôt uploadé attend une validation manuelle sur
-        // central.sonatype.com avant d'être rendu public — garde-fou voulu
-        // pour les premières releases. Passer à AUTOMATIC quand le processus
-        // sera rodé.
-        publishingType = "USER_MANAGED"
+        // AUTOMATIC : l'upload validé par le Central Portal est publié sans
+        // action manuelle (décision du 2026-07-31, après la 0.1.0 validée à la
+        // main). Repasser à USER_MANAGED pour réintroduire une revue manuelle
+        // sur central.sonatype.com/publishing avant mise en ligne.
+        publishingType = "AUTOMATIC"
     }
 }
 

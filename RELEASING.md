@@ -1,71 +1,72 @@
 # Release — flowconsent-mobile
 
-Une release = **un tag git `vX.Y.Z`**, et rien d'autre. Le même tag pilote les
-deux canaux :
+A release = **one git tag `vX.Y.Z`**, nothing else. The same tag drives both
+channels:
 
-- **Maven Central** : le workflow `release.yml` se déclenche sur le tag,
-  builde, signe et uploade `com.flowconsent:flowconsent-core` et
-  `com.flowconsent:flowconsent-android` en version `X.Y.Z` (le `v` est retiré
-  par le build racine).
-- **SPM (iOS)** : il n'y a **rien à publier** — SPM consomme le repo git
-  directement, le tag `vX.Y.Z` *est* la release. Les consommateurs déclarent
+- **Maven Central**: the `release.yml` workflow triggers on the tag, builds,
+  signs and uploads `com.flowconsent:flowconsent-core` and
+  `com.flowconsent:flowconsent-android` as version `X.Y.Z` (the `v` prefix is
+  stripped by the root build).
+- **SPM (iOS)**: there is **nothing to publish** — SPM consumes the git repo
+  directly, the `vX.Y.Z` tag *is* the release. Consumers declare
   `.package(url: "https://github.com/BeBranded-xyz/flowconsent-mobile", exact: "X.Y.Z")`.
-  Le repo est public : aucun accès git particulier n'est requis côté consommateur.
+  The repo is public: no special git access is required on the consumer side.
 
-Conséquence : **la version Maven et la version SPM ne peuvent pas diverger** —
-c'est le même tag. Ne jamais publier un canal sans l'autre ; c'est pour ça que
-`release.yml` fait dépendre la publication Maven des tests Swift (`ios-tests`) :
-un tag rouge côté iOS n'est publié nulle part.
+Consequence: **the Maven version and the SPM version cannot diverge** — it is
+the same tag. Never publish one channel without the other; that is why
+`release.yml` makes the Maven publication depend on the Swift tests
+(`ios-tests`): a tag that is red on iOS is published nowhere.
 
-## Prérequis une seule fois (à créer par Maxime)
+## One-time prerequisites (created by the maintainer)
 
-Les 4 secrets GitHub lus par `release.yml`. Tant qu'ils n'existent pas, le
-workflow échoue proprement au job `check-secrets` sans rien publier.
+The 4 GitHub secrets read by `release.yml`. As long as they do not exist, the
+workflow fails cleanly at the `check-secrets` job without publishing anything.
 
-### 1. Compte Sonatype Central Portal + namespace `com.flowconsent`
+### 1. Sonatype Central Portal account + `com.flowconsent` namespace
 
-1. Créer un compte sur <https://central.sonatype.com/> (email
-   `max@flowconsent.com`).
-2. Ajouter le namespace `com.flowconsent` (Publish → Namespaces → Add
-   Namespace). Sonatype demande de prouver la propriété du domaine
-   `flowconsent.com` : poser le **record DNS TXT** indiqué (une clé de
-   vérification) sur la zone `flowconsent.com` (Cloudflare), puis lancer la
-   vérification. C'est le même mécanisme que la vérification d'un domaine
-   email.
-3. Une fois le namespace vérifié : générer un **token de publication**
-   (compte → View Account → Generate User Token). Il fournit un couple
-   username/password :
-   - `MAVEN_CENTRAL_USERNAME` = le username du token ;
-   - `MAVEN_CENTRAL_PASSWORD` = le password du token.
+1. Create an account on <https://central.sonatype.com/>.
+2. Add the `com.flowconsent` namespace (Publish → Namespaces → Add
+   Namespace). Sonatype asks for proof of ownership of the
+   `flowconsent.com` domain: set the requested **DNS TXT record** (a
+   verification key) on the `flowconsent.com` zone (Cloudflare), then run the
+   verification. Same mechanism as verifying an email domain.
+3. Once the namespace is verified: generate a **publishing token**
+   (account → View Account → Generate User Token). It yields a
+   username/password pair:
+   - `MAVEN_CENTRAL_USERNAME` = the token username;
+   - `MAVEN_CENTRAL_PASSWORD` = the token password.
 
-### 2. Clé GPG de signature
+   Beware: the API only accepts a **generated user token** — the account
+   password itself is rejected with `401 Invalid token`.
 
-Maven Central exige des artefacts signés (fichiers `.asc`).
+### 2. GPG signing key
+
+Maven Central requires signed artifacts (`.asc` files).
 
 ```sh
-# Générer la clé (RSA 4096, sans expiration ou 2 ans, au choix) :
+# Generate the key (RSA 4096, no expiry or 2 years, your choice):
 gpg --full-generate-key
-# Identité : BeBranded <max@flowconsent.com> ; choisir une passphrase et la garder.
+# Identity: BeBranded <max@flowconsent.com>; pick a passphrase and keep it.
 
-# Récupérer l'ID de la clé :
+# Get the key ID:
 gpg --list-secret-keys --keyid-format long
-# → ligne `sec rsa4096/<KEY_ID>`
+# → line `sec rsa4096/<KEY_ID>`
 
-# Publier la clé PUBLIQUE (obligatoire, Central la vérifie) :
+# Publish the PUBLIC key (mandatory, Central verifies it):
 gpg --keyserver keyserver.ubuntu.com --send-keys <KEY_ID>
 
-# Exporter la clé PRIVÉE en ASCII armoré (c'est la valeur du secret) :
+# Export the PRIVATE key as ASCII armor (this is the secret value):
 gpg --armor --export-secret-keys <KEY_ID>
 ```
 
-- `SIGNING_KEY` = la sortie complète de l'export armoré (bloc
-  `-----BEGIN PGP PRIVATE KEY BLOCK-----` … `END`) ;
-- `SIGNING_PASSWORD` = la passphrase de la clé.
+- `SIGNING_KEY` = the full armored export (block
+  `-----BEGIN PGP PRIVATE KEY BLOCK-----` … `END`);
+- `SIGNING_PASSWORD` = the key passphrase.
 
-Sauvegarder la clé privée et la passphrase dans le gestionnaire de mots de
-passe — une clé perdue = nouvelle clé à republier, sans drame mais évitable.
+Back up the private key and the passphrase in the password manager — a lost
+key = a new key to republish, no drama but avoidable.
 
-### 3. Secrets GitHub
+### 3. GitHub secrets
 
 ```sh
 gh secret set MAVEN_CENTRAL_USERNAME -R BeBranded-xyz/flowconsent-mobile
@@ -74,56 +75,48 @@ gh secret set SIGNING_KEY -R BeBranded-xyz/flowconsent-mobile < signing-key.asc
 gh secret set SIGNING_PASSWORD -R BeBranded-xyz/flowconsent-mobile
 ```
 
-(Sans argument, `gh secret set` lit la valeur au prompt ; pour `SIGNING_KEY`,
-passer par un fichier temporaire comme ci-dessus, puis le supprimer.)
+(Without an argument, `gh secret set` prompts for the value; for
+`SIGNING_KEY`, go through a temporary file as above, then delete it.)
 
-## Publier une release
+## Publishing a release
 
 ```sh
 git tag v0.1.0
 git push origin v0.1.0
 ```
 
-Le workflow `release.yml` enchaîne : vérification des secrets → synchro des
-fixtures (`scripts/check-fixtures-sync.sh`) → tests Swift (le tag est la
-release SPM) → tests Kotlin + AAR → `publishAggregationToCentralPortal`.
+The `release.yml` workflow chains: secrets check → fixtures sync
+(`scripts/check-fixtures-sync.sh`) → Swift tests (the tag is the SPM
+release) → Kotlin tests + AAR → `publishAggregationToCentralPortal`.
 
-La publication est en **`USER_MANAGED`** : l'upload atterrit sur
-<https://central.sonatype.com/publishing> en attente de validation manuelle.
-**Vérifier le contenu du dépôt puis cliquer Publish** pour le rendre public
-(compter ensuite ~30 min de propagation vers Maven Central). Quand le
-processus sera rodé, passer `publishingType` à `AUTOMATIC` dans
-`settings.gradle.kts` pour supprimer cette étape.
+Publishing is **`AUTOMATIC`**: once the upload passes Central Portal
+validation, it is published without any manual action (allow ~30 min of
+propagation to Maven Central). To reinstate a manual review step, switch
+`publishingType` back to `USER_MANAGED` in `settings.gradle.kts` — the
+upload then waits on <https://central.sonatype.com/publishing> for a manual
+Publish click.
 
-Un tag ne se republie pas : si la release est ratée, corriger puis tagger la
-version suivante (`v0.1.1`).
+A tag is never re-published: if a release fails **before anything was
+uploaded**, the tag may be moved to the fixed commit; after a successful
+Maven upload, fix and tag the next version (`v0.1.1`).
 
-## Vérifier en local (sans rien publier)
+## Verifying locally (without publishing anything)
 
 ```sh
 export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 ./gradlew publishToMavenLocal --console=plain
 ```
 
-Publie dans `~/.m2/repository/com/flowconsent/…` en version `0.1.0-SNAPSHOT`
-(aucun tag exact sur le commit → version de travail ; sur un commit taggé, la
-version du tag est reprise). Sans `SIGNING_KEY` dans l'environnement, les
-artefacts ne sont pas signés — c'est voulu, la signature n'est requise que
-pour Maven Central.
+Publishes into `~/.m2/repository/com/flowconsent/…` as `0.1.0-SNAPSHOT`
+(no exact tag on the current commit → working version; on a tagged commit,
+the tag version is used). Without `SIGNING_KEY` in the environment, artifacts
+are not signed — intentional, signing is only required for Maven Central.
 
-## Fixtures du contrat v1 — synchro des copies vendorisées
+## Contract v1 fixtures — keeping the vendored copies in sync
 
-`scripts/check-fixtures-sync.sh` (job `fixtures-sync` de la CI et de la
-release) vérifie que les copies vendorisées de `contract-fixtures/v1.json`
-(`core/src/test/resources/contract-fixtures/` et
-`Tests/FlowConsentCoreTests/Resources/`) sont identiques octet pour octet,
-et identiques au `contract-fixtures/v1.json` publié par le paquet npm
+`scripts/check-fixtures-sync.sh` (the `fixtures-sync` job in CI and in the
+release) checks that the vendored copies of `contract-fixtures/v1.json`
+(`core/src/test/resources/contract-fixtures/` and
+`Tests/FlowConsentCoreTests/Resources/`) are byte-for-byte identical, and
+identical to the `contract-fixtures/v1.json` published by the npm package
 `@flowconsent/server-sdk`.
-
-**Limite actuelle** : `@flowconsent/server-sdk` n'est pas encore publié sur
-npm. Tant que c'est le cas, le script ignore la comparaison amont (notice
-dans les logs) et ne compare que les copies internes entre elles ; la source
-amont réelle reste
-`flowapps/packages/flowconsent-server-sdk/contract-fixtures/v1.json` dans le
-monorepo, à comparer à la main en cas de doute. Dès que le paquet sera
-publié, la comparaison npm s'activera toute seule, sans modification.
