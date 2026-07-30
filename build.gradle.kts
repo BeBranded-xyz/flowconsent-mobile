@@ -20,9 +20,10 @@ val sdkVersion: String =
         ?: "0.1.0-SNAPSHOT"
 
 allprojects {
-    // groupId Maven Central = namespace Sonatype `xyz.bebranded` (vérifié par
-    // DNS sur bebranded.xyz, cf. RELEASING.md). Le package Kotlin reste
-    // xyz.bebranded.flowconsent : seules les coordonnées Maven sont concernées.
-    group = "xyz.bebranded"
+    // groupId Maven Central = namespace Sonatype `com.flowconsent`, vérifié
+    // par DNS sur flowconsent.com (cf. RELEASING.md) — le domaine du PRODUIT,
+    // comme @flowconsent/server-sdk côté npm et le module SPM FlowConsent.
+    // Les packages Kotlin portent le même préfixe (com.flowconsent.*).
+    group = "com.flowconsent"
     version = sdkVersion
 }

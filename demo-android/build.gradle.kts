@@ -8,10 +8,10 @@ plugins {
 }
 
 android {
-    namespace = "xyz.bebranded.flowconsent.demo"
+    namespace = "com.flowconsent.demo"
     compileSdk = 35
     defaultConfig {
-        applicationId = "xyz.bebranded.flowconsent.demo"
+        applicationId = "com.flowconsent.demo"
         minSdk = 24
         targetSdk = 35
         versionCode = 1

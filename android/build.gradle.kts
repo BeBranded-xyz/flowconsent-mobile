@@ -8,7 +8,7 @@ plugins {
 // group et version viennent du build racine (version pilotée par le tag git).
 
 android {
-    namespace = "xyz.bebranded.flowconsent.android"
+    namespace = "com.flowconsent.android"
     compileSdk = 35
     defaultConfig { minSdk = 24 }
     compileOptions {
@@ -36,7 +36,7 @@ dependencies {
 
 // components["release"] n'existe qu'une fois le plugin Android évalué.
 // La dépendance vers :core est résolue par Gradle avec les coordonnées de la
-// publication de :core (xyz.bebranded:flowconsent-core), pas le nom du module.
+// publication de :core (com.flowconsent:flowconsent-core), pas le nom du module.
 afterEvaluate {
     publishing {
         publications {
@@ -60,7 +60,7 @@ afterEvaluate {
                             name = "BeBranded"
                             email = "max@bebranded.xyz"
                             organization = "BeBranded"
-                            organizationUrl = "https://bebranded.xyz"
+                            organizationUrl = "https://flowconsent.com"
                         }
                     }
                     scm {

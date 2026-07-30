@@ -12,7 +12,7 @@
  *     existants déclenchés côté serveur sans code ajouté ;
  *  4. config de bannière changée → `version_mismatch` affiché → on redemande.
  */
-package xyz.bebranded.flowconsent.demo
+package com.flowconsent.demo
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -45,9 +45,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import xyz.bebranded.flowconsent.ConsentContract
-import xyz.bebranded.flowconsent.ConsentDecision
-import xyz.bebranded.flowconsent.android.FlowConsent
+import com.flowconsent.ConsentContract
+import com.flowconsent.ConsentDecision
+import com.flowconsent.android.FlowConsent
 
 // Remplacer par la licence de votre bannière et l'URL de son Worker
 // (https://<licence>.consent.flowconsent.com). Avec ces valeurs de démo,

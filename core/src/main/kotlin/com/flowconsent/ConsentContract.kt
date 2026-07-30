@@ -7,7 +7,7 @@
  * Refus par défaut : tout état dégradé (absence, illisible, périmé, config
  * changée) rend une décision "tout refusé" avec une raison explicite.
  */
-package xyz.bebranded.flowconsent
+package com.flowconsent
 
 import org.json.JSONObject
 import java.net.URLDecoder
