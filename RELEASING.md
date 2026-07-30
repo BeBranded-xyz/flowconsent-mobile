@@ -10,7 +10,7 @@ deux canaux :
 - **SPM (iOS)** : il n'y a **rien à publier** — SPM consomme le repo git
   directement, le tag `vX.Y.Z` *est* la release. Les consommateurs déclarent
   `.package(url: "https://github.com/BeBranded-xyz/flowconsent-mobile", exact: "X.Y.Z")`.
-  Tant que le repo est privé, l'accès SPM suppose un accès git au repo.
+  Le repo est public : aucun accès git particulier n'est requis côté consommateur.
 
 Conséquence : **la version Maven et la version SPM ne peuvent pas diverger** —
 c'est le même tag. Ne jamais publier un canal sans l'autre ; c'est pour ça que
