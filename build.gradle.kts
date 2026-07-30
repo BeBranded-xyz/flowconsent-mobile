@@ -19,6 +19,13 @@ val sdkVersion: String =
         ?.removePrefix("v")
         ?: "0.1.0-SNAPSHOT"
 
+// Le plugin nmcp résout com.gradleup.nmcp:nmcp-tasks dans le projet RACINE au
+// moment de la publication (tâche nmcpCheckAggregationFiles) : sans repository
+// ici, la release échoue alors que build et tests passent.
+repositories {
+    mavenCentral()
+}
+
 allprojects {
     // groupId Maven Central = namespace Sonatype `com.flowconsent`, vérifié
     // par DNS sur flowconsent.com (cf. RELEASING.md) — le domaine du PRODUIT,
