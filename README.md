@@ -53,6 +53,6 @@ La synchro des copies vendorisées est vérifiée en CI par
 ## Distribution
 
 Une release = un tag `vX.Y.Z`, qui pilote les deux canaux à la fois :
-Maven Central (`xyz.bebranded:flowconsent-core` /
-`xyz.bebranded:flowconsent-android`, via `release.yml`) et SPM (le tag
+Maven Central (`com.flowconsent:flowconsent-core` /
+`com.flowconsent:flowconsent-android`, via `release.yml`) et SPM (le tag
 lui-même). Procédure complète, prérequis et secrets : `RELEASING.md`.

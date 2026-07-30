@@ -7,13 +7,13 @@
  * Le SDK décide et prouve ; il n'impose pas d'UI. L'app affiche son propre
  * écran et appelle setConsent().
  */
-package xyz.bebranded.flowconsent.android
+package com.flowconsent.android
 
 import android.content.Context
 import org.json.JSONObject
-import xyz.bebranded.flowconsent.ConsentContract
-import xyz.bebranded.flowconsent.ConsentDecision
-import xyz.bebranded.flowconsent.ReadConsentOptions
+import com.flowconsent.ConsentContract
+import com.flowconsent.ConsentDecision
+import com.flowconsent.ReadConsentOptions
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.UUID

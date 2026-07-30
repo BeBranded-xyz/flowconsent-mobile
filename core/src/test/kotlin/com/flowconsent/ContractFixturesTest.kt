@@ -4,7 +4,7 @@
  * @flowconsent/server-sdk/contract-fixtures/v1.json). Si un cas échoue ici,
  * c'est une divergence de contrat entre les runtimes, jamais un détail.
  */
-package xyz.bebranded.flowconsent
+package com.flowconsent
 
 import org.json.JSONObject
 import kotlin.test.Test
