@@ -11,9 +11,9 @@ tracking.
 
 ```kotlin
 dependencies {
-    implementation("com.flowconsent:flowconsent-android:0.1.0")
+    implementation("com.flowconsent:flowconsent-android:0.2.0")
     // or, for the pure-JVM contract engine only:
-    implementation("com.flowconsent:flowconsent-core:0.1.0")
+    implementation("com.flowconsent:flowconsent-core:0.2.0")
 }
 ```
 
@@ -21,7 +21,7 @@ dependencies {
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/BeBranded-xyz/flowconsent-mobile", exact: "0.1.0")
+    .package(url: "https://github.com/BeBranded-xyz/flowconsent-mobile", exact: "0.2.0")
 ]
 ```
 
@@ -61,6 +61,61 @@ firebaseAnalytics.setConsent(ConsentContract.toGoogleConsentMap(decision))
 
 Denial by default: any degraded state (missing, unreadable, expired, config
 changed) yields "everything denied" with an explicit `reason`.
+
+## Showing the screen only where the law requires it
+
+`GET /config` returns the visitor's **jurisdiction**, resolved server-side
+from the same source as the web banner (country, opt-in / opt-out model,
+whether a banner is required, maximum consent duration). The SDK uses it:
+
+```kotlin
+// Android (off the main thread)
+FlowConsent.fetchRemoteConfig()
+if (FlowConsent.shouldShowConsentScreen()) showYourConsentScreen()
+```
+
+```swift
+// iOS
+_ = try await FlowConsent.fetchRemoteConfig()
+if FlowConsent.shouldShowConsentScreen() { showYourConsentScreen() }
+```
+
+- Without a valid choice the screen is shown, except where the visitor's
+  country requires none (e.g. US opt-out states). Without remote config, it is
+  always shown.
+- A country cap shorter than 13 months (e.g. 6 months) shortens the validity of
+  the stored choice.
+- **QA from anywhere**: `fetchRemoteConfig(debugCountry: "DE")` (or `"US-CA"`)
+  returns the rule of that country, flagged `isDebug`. Never ship it.
+
+## Withdrawal, listeners, Firebase
+
+- `withdrawConsent()` records a refusal and sends it as proof: withdrawing is
+  as easy as giving consent (GDPR art. 7(3)).
+- `addChangeListener { decision -> }` is called on every change.
+- `googleConsentMap()` gives the map for Firebase `setConsent`
+  (Consent Mode v2).
+
+## WebView bridge
+
+Pages that load the FlowConsent web banner inside your app should not ask
+again. Inject the stored choice before the page runs:
+
+```swift
+if let js = FlowConsent.webViewBootstrapScript() {
+    config.userContentController.addUserScript(
+        WKUserScript(source: js, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+}
+```
+
+```kotlin
+FlowConsent.webViewBootstrapScript()?.let { js ->
+    WebViewCompat.addDocumentStartJavaScript(webView, js, setOf("https://your-site.com"))
+}
+```
+
+The web banner reads the same v1 record and stays hidden; an outdated
+`configHash` makes it ask again, as on the web.
 
 ## Demo apps
 

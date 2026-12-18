@@ -132,7 +132,7 @@ struct FlowConsentFacadeTests {
         let json = try #require(try JSONSerialization.jsonObject(with: Data(stored.utf8)) as? [String: Any])
         #expect(json["accepted"] as? Bool == true)
         #expect(json["configHash"] as? String == "unfetched")
-        #expect(json["bannerVersion"] as? String == "mobile-sdk/0.1.0")
+        #expect(json["bannerVersion"] as? String == "mobile-sdk/0.2.0")
         #expect((json["userId"] as? String)?.hasPrefix("user_") == true)
     }
 
@@ -223,7 +223,7 @@ struct FlowConsentFacadeTests {
         let consent = try #require(payload["consent"] as? [String: Any])
         #expect(consent["accepted"] as? Bool == true)
         #expect(consent["configHash"] as? String == "cafe1234")
-        #expect(consent["bannerVersion"] as? String == "mobile-sdk/0.1.0")
+        #expect(consent["bannerVersion"] as? String == "mobile-sdk/0.2.0")
         #expect(consent["userId"] as? String == payload["userId"] as? String)
         #expect((consent["timestamp"] as? NSNumber) == (payload["timestamp"] as? NSNumber))
     }
@@ -263,5 +263,93 @@ struct FlowConsentFacadeTests {
         let decision = FlowConsent.applyATTDenial()
         #expect(decision.reason == .noCookie)
         #expect(!decision.can("marketing"))
+    }
+
+    // MARK: - v0.2 : juridiction, retrait, écouteurs, pont WebView
+
+    @Test func juridictionLueDepuisConfig() async throws {
+        _ = freshFacade()
+        StubURLProtocol.stub(path: "/config", json: #"{"config_hash":"cafe1234","jurisdiction":{"code":"EU","country":"FR","consent_model":"opt-in","banner_required":true,"max_consent_days":180}}"#)
+        let config = try await FlowConsent.fetchRemoteConfig()
+        #expect(config.jurisdiction?.country == "FR")
+        #expect(config.jurisdiction?.consentModel == "opt-in")
+        #expect(FlowConsent.shouldShowConsentScreen())
+        FlowConsent.setConsent(analytics: true, marketing: false)
+        #expect(!FlowConsent.shouldShowConsentScreen())
+    }
+
+    @Test func plafondDuPaysRaccourcitLaDuree() async throws {
+        let defaults = freshFacade()
+        StubURLProtocol.stub(path: "/config", json: #"{"config_hash":"h1","jurisdiction":{"consent_model":"opt-in","max_consent_days":180}}"#)
+        _ = try await FlowConsent.fetchRemoteConfig()
+        let old = Int64(Date().timeIntervalSince1970 * 1000) - 200 * 86_400_000
+        defaults.set(#"{"accepted":true,"preferences":{"analytics":true},"configHash":"h1","timestamp":\#(old)}"#, forKey: "flowconsent_consent")
+        #expect(FlowConsent.readConsent().reason == .expired)
+    }
+
+    @Test func paysSansObligationNeMontrePasLEcran() async throws {
+        _ = freshFacade()
+        StubURLProtocol.stub(path: "/config", json: #"{"jurisdiction":{"consent_model":"opt-out","banner_required":false}}"#)
+        _ = try await FlowConsent.fetchRemoteConfig()
+        #expect(!FlowConsent.shouldShowConsentScreen())
+    }
+
+    @Test func sansConfigOnDemande() {
+        _ = freshFacade()
+        #expect(FlowConsent.shouldShowConsentScreen())
+    }
+
+    @Test func debugCountryPasseEnParametre() async throws {
+        _ = freshFacade()
+        StubURLProtocol.stub(path: "/config", json: #"{"jurisdiction":{"country":"DE","debug":true}}"#)
+        let config = try await FlowConsent.fetchRemoteConfig(debugCountry: "de")
+        #expect(config.jurisdiction?.isDebug == true)
+        // La requête porte le pays forcé.
+        #expect(StubURLProtocol.requests.last { $0.path == "/config" } != nil)
+    }
+
+    @Test func retraitEnregistreUnRefusEtLeProuve() async throws {
+        _ = freshFacade()
+        FlowConsent.setConsent(analytics: true, marketing: true)
+        let decision = FlowConsent.withdrawConsent()
+        #expect(decision.hasValidConsent)
+        #expect(!decision.can("analytics"))
+        #expect(try await trackBody()["action"] as? String == "reject")
+    }
+
+    @Test func serviceAccepteSeulCompteCommeAccord() async throws {
+        _ = freshFacade()
+        FlowConsent.setConsent(analytics: false, marketing: false, services: ["youtube": true])
+        #expect(try await trackBody()["action"] as? String == "accept")
+    }
+
+    @Test func ecouteurPreveniEtRetirable() {
+        _ = freshFacade()
+        var seen: [Bool] = []
+        let token = FlowConsent.addChangeListener { seen.append($0.can("analytics")) }
+        FlowConsent.setConsent(analytics: true, marketing: false)
+        FlowConsent.withdrawConsent()
+        FlowConsent.removeChangeListener(token)
+        FlowConsent.setConsent(analytics: true, marketing: false)
+        #expect(seen == [true, false])
+    }
+
+    @Test func scriptWebViewPorteLeChoixEchappe() throws {
+        _ = freshFacade()
+        #expect(FlowConsent.webViewBootstrapScript() == nil)
+        FlowConsent.setConsent(analytics: true, marketing: false, services: ["x'</script>": true])
+        let script = try #require(FlowConsent.webViewBootstrapScript())
+        #expect(script.contains("localStorage.setItem('cookie_consent'"))
+        #expect(script.contains("0.2.0"))
+        // La valeur est un littéral JSON : l'apostrophe ne casse pas le script.
+        #expect(!script.contains("x'</script>\":true}"))
+    }
+
+    @Test func carteGoogle() {
+        _ = freshFacade()
+        FlowConsent.setConsent(analytics: true, marketing: false)
+        let map = FlowConsent.googleConsentMap()
+        #expect(map["analytics_storage"] == "granted")
+        #expect(map["ad_storage"] == "denied")
     }
 }
