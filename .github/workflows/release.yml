@@ -60,7 +60,7 @@ jobs:
         with: { distribution: temurin, java-version: '21' }
       - uses: gradle/actions/setup-gradle@v4
       - name: Tests et build
-        run: ./gradlew :core:test :android:assembleRelease --console=plain
+        run: ./gradlew :core:test :android:assembleRelease :android-compose:assembleRelease --console=plain
       - name: Publier sur Maven Central (Central Portal)
         env:
           MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}

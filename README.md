@@ -11,9 +11,11 @@ tracking.
 
 ```kotlin
 dependencies {
-    implementation("com.flowconsent:flowconsent-android:0.2.0")
+    implementation("com.flowconsent:flowconsent-android:0.3.0")
+    // ready-made Compose consent screen (optional):
+    implementation("com.flowconsent:flowconsent-android-compose:0.3.0")
     // or, for the pure-JVM contract engine only:
-    implementation("com.flowconsent:flowconsent-core:0.2.0")
+    implementation("com.flowconsent:flowconsent-core:0.3.0")
 }
 ```
 
@@ -21,7 +23,7 @@ dependencies {
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/BeBranded-xyz/flowconsent-mobile", exact: "0.2.0")
+    .package(url: "https://github.com/BeBranded-xyz/flowconsent-mobile", exact: "0.3.0")
 ]
 ```
 
@@ -38,6 +40,9 @@ engine).
 - **`:android`** — local storage (`flowconsent_consent` in SharedPreferences),
   proof of consent via `POST /track` (`collectionMethod: mobile-sdk`), remote
   config via `GET /config` (re-consent driven by `config_hash`).
+- **`:android-compose`** — ready-made consent screen in Jetpack Compose
+  (`FlowConsentScreen`, `FlowConsentGate`). A separate artifact so that apps
+  built with Views do not pull Compose.
 - **`FlowConsentCore`** (Swift Package, target `FlowConsentCore`) — the same
   engine in pure Swift, same fixtures
   (`Tests/FlowConsentCoreTests/Resources/v1.json`).
@@ -87,6 +92,41 @@ if FlowConsent.shouldShowConsentScreen() { showYourConsentScreen() }
   the stored choice.
 - **QA from anywhere**: `fetchRemoteConfig(debugCountry: "DE")` (or `"US-CA"`)
   returns the rule of that country, flagged `isDebug`. Never ship it.
+
+## Ready-made consent screen
+
+Most consent screens fail on the same points: « Reject » hidden behind
+« Customise », boxes ticked in advance, only « Accept » in colour. The
+ready-made screen applies the rules of the web banner:
+
+- « Accept all » and « Reject all » on the first level, same component, same
+  size;
+- nothing ticked in advance, only the categories your banner's services use;
+- link to the privacy policy from the Builder's legal identity;
+- texts from the Builder in the device language, then built-in texts
+  (en, fr, es, de, it, pt, nl);
+- closing the sheet or pressing « back » is neither consent nor refusal: the
+  screen stays until the visitor chooses.
+
+```swift
+// SwiftUI (iOS 15+): shown at launch only where the law requires it
+ContentView().flowConsentSheet()
+
+// On demand, e.g. a « Manage cookies » link in your settings
+.sheet(isPresented: $showPrivacy) { FlowConsentView(config: remote.raw) }
+```
+
+```kotlin
+// Compose: shown at launch only where the law requires it
+setContent { MyTheme { App(); FlowConsentGate() } }
+
+// On demand
+FlowConsentScreen(config = remote.raw, onDone = { showPrivacy = false })
+```
+
+The screen takes the colours and fonts of your app theme. For a fully custom
+design, build your own screen on `ConsentScreenContent` (texts, categories,
+legal link, `choice(acceptAll:)`, `apply(_:)`): it carries every rule above.
 
 ## Withdrawal, listeners, Firebase
 

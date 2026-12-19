@@ -37,6 +37,8 @@ rootProject.name = "flowconsent-mobile"
 // stockage (SharedPreferences), la preuve (/track) et la config distante.
 include(":core")
 include(":android")
+// Écran Compose prêt à l'emploi, publié à part (flowconsent-android-compose).
+include(":android-compose")
 // App démo Compose (cadrage §4 point 5) : écran d'exemple copiable, jamais
 // publié — il consomme :android comme le ferait une app cliente.
 include(":demo-android")
