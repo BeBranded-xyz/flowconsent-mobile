@@ -48,7 +48,7 @@ public struct RemoteConfig {
 }
 
 public enum FlowConsent {
-    public static let sdkVersion = "0.2.0"
+    public static let sdkVersion = "0.3.0"
 
     /// Pseudonyme visiteur, même rôle que `visitor_id` dans les
     /// SharedPreferences « flowconsent » côté Android — préfixé ici car

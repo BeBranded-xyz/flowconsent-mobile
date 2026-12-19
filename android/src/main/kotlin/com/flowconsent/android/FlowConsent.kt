@@ -32,7 +32,7 @@ data class RemoteConfig(
 )
 
 object FlowConsent {
-    const val SDK_VERSION = "0.2.0"
+    const val SDK_VERSION = "0.3.0"
     private const val PREFS = "flowconsent"
     private lateinit var appContext: Context
     private lateinit var licenseCode: String

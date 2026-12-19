@@ -82,7 +82,7 @@ final class StubURLProtocol: URLProtocol {
 @Suite(.serialized)
 struct FlowConsentFacadeTests {
 
-    private func freshFacade(license: String = "FC-TEST") -> UserDefaults {
+    func freshFacade(license: String = "FC-TEST") -> UserDefaults {
         let suite = "flowconsent-tests-" + UUID().uuidString
         let defaults = UserDefaults(suiteName: suite)!
         defaults.removePersistentDomain(forName: suite)
@@ -98,7 +98,7 @@ struct FlowConsentFacadeTests {
         return defaults
     }
 
-    private func trackBody() async throws -> [String: Any] {
+    func trackBody() async throws -> [String: Any] {
         await FlowConsent.lastTrackTask?.value
         let request = try #require(StubURLProtocol.requests.last { $0.path == "/track" })
         #expect(request.method == "POST")
@@ -132,7 +132,7 @@ struct FlowConsentFacadeTests {
         let json = try #require(try JSONSerialization.jsonObject(with: Data(stored.utf8)) as? [String: Any])
         #expect(json["accepted"] as? Bool == true)
         #expect(json["configHash"] as? String == "unfetched")
-        #expect(json["bannerVersion"] as? String == "mobile-sdk/0.2.0")
+        #expect(json["bannerVersion"] as? String == "mobile-sdk/0.3.0")
         #expect((json["userId"] as? String)?.hasPrefix("user_") == true)
     }
 
@@ -223,7 +223,7 @@ struct FlowConsentFacadeTests {
         let consent = try #require(payload["consent"] as? [String: Any])
         #expect(consent["accepted"] as? Bool == true)
         #expect(consent["configHash"] as? String == "cafe1234")
-        #expect(consent["bannerVersion"] as? String == "mobile-sdk/0.2.0")
+        #expect(consent["bannerVersion"] as? String == "mobile-sdk/0.3.0")
         #expect(consent["userId"] as? String == payload["userId"] as? String)
         #expect((consent["timestamp"] as? NSNumber) == (payload["timestamp"] as? NSNumber))
     }
@@ -340,7 +340,7 @@ struct FlowConsentFacadeTests {
         FlowConsent.setConsent(analytics: true, marketing: false, services: ["x'</script>": true])
         let script = try #require(FlowConsent.webViewBootstrapScript())
         #expect(script.contains("localStorage.setItem('cookie_consent'"))
-        #expect(script.contains("0.2.0"))
+        #expect(script.contains("0.3.0"))
         // La valeur est un littéral JSON : l'apostrophe ne casse pas le script.
         #expect(!script.contains("x'</script>\":true}"))
     }
