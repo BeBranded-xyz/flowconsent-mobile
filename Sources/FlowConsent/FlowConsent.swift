@@ -8,13 +8,48 @@
 import Foundation
 import FlowConsentCore
 
+/// Juridiction du visiteur, résolue par le serveur (même source que la
+/// bannière web). `nil` dans RemoteConfig si le Worker est antérieur à v0.2.
+public struct Jurisdiction: Equatable {
+    public let code: String?
+    public let country: String?
+    /// "opt-in" (choix requis avant tout traceur) ou "opt-out" (US, etc.).
+    public let consentModel: String?
+    public let regulation: String?
+    public let bannerRequired: Bool
+    public let rejectOneClick: Bool
+    public let gpcRequired: Bool
+    public let maxConsentDays: Int?
+    /// Pays inconnu : règle la plus stricte appliquée.
+    public let isFallback: Bool
+    /// Réponse forcée par `debugCountry` : jamais en production.
+    public let isDebug: Bool
+
+    init?(json: [String: Any]?) {
+        guard let json else { return nil }
+        code = json["code"] as? String
+        country = json["country"] as? String
+        consentModel = json["consent_model"] as? String
+        regulation = json["regulation"] as? String
+        bannerRequired = (json["banner_required"] as? Bool) ?? true
+        rejectOneClick = (json["reject_one_click"] as? Bool) ?? false
+        gpcRequired = (json["gpc_required"] as? Bool) ?? false
+        maxConsentDays = (json["max_consent_days"] as? NSNumber)?.intValue
+        isFallback = (json["is_fallback"] as? Bool) ?? false
+        isDebug = (json["debug"] as? Bool) ?? false
+    }
+}
+
 public struct RemoteConfig {
     public let configHash: String?
     public let consentModel: String?
+    public let jurisdiction: Jurisdiction?
     public let raw: [String: Any]
 }
 
 public enum FlowConsent {
+    public static let sdkVersion = "0.2.0"
+
     /// Pseudonyme visiteur, même rôle que `visitor_id` dans les
     /// SharedPreferences « flowconsent » côté Android — préfixé ici car
     /// UserDefaults.standard est un espace de noms global.
@@ -26,6 +61,8 @@ public enum FlowConsent {
     private static var defaults: UserDefaults = .standard
     private static var session: URLSession = .shared
     private static var remoteConfigHash: String?
+    private static var jurisdiction: Jurisdiction?
+    private static var listeners: [UUID: (ConsentDecision) -> Void] = [:]
 
     /// Dernière preuve /track en vol (best-effort, jamais bloquante).
     /// Interne : les tests l'attendent pour inspecter la requête stubée.
@@ -48,6 +85,7 @@ public enum FlowConsent {
         // Contrairement à Android (singleton de process jamais reconfiguré),
         // on repart d'un hash inconnu : une reconfiguration change de bannière.
         self.remoteConfigHash = nil
+        self.jurisdiction = nil
     }
 
     /// Décision locale. Passe le config_hash distant s'il a été récupéré.
@@ -55,10 +93,15 @@ public enum FlowConsent {
         lock.lock()
         let stored = defaults.string(forKey: ConsentContract.storageKey)
         let remoteHash = remoteConfigHash
+        let maxDays = jurisdiction?.maxConsentDays
         lock.unlock()
         var opts = options
         if opts.expectedConfigHash == nil, let remoteHash {
             opts.expectedConfigHash = remoteHash
+        }
+        // Plafond du pays (ex. 6 mois) s'il est plus court que celui demandé.
+        if let maxDays, maxDays > 0, maxDays < opts.maxAgeDays {
+            opts.maxAgeDays = maxDays
         }
         return ConsentContract.parse(stored, options: opts)
     }
@@ -86,7 +129,7 @@ public enum FlowConsent {
             "userId": visitorIdLocked(),
             "configHash": remoteConfigHash ?? "unfetched",
             "timestamp": nowMs(),
-            "bannerVersion": "mobile-sdk/0.1.0",
+            "bannerVersion": "mobile-sdk/\(sdkVersion)",
         ]
         if let data = try? JSONSerialization.data(withJSONObject: record),
            let json = String(data: data, encoding: .utf8) {
@@ -94,20 +137,94 @@ public enum FlowConsent {
         }
         lock.unlock()
 
-        track(accepted: analytics || marketing || preferences, record: record)
-        return readConsent()
+        let granted = analytics || marketing || preferences || services.values.contains(true)
+        track(accepted: granted, record: record)
+        return notify(readConsent())
+    }
+
+    /// Retrait du consentement : aussi simple que de le donner (RGPD art. 7.3).
+    /// Enregistre un refus et l'envoie comme preuve, au lieu d'effacer.
+    @discardableResult
+    public static func withdrawConsent() -> ConsentDecision {
+        setConsent(analytics: false, marketing: false, preferences: false)
     }
 
     public static func clearConsent() {
         lock.lock()
         defaults.removeObject(forKey: ConsentContract.storageKey)
         lock.unlock()
+        _ = notify(readConsent())
+    }
+
+    /// L'écran de consentement doit-il s'afficher ? Vrai sans choix valide,
+    /// sauf si le serveur dit que le pays du visiteur n'en exige pas.
+    /// Sans config distante, on demande (prudence).
+    public static func shouldShowConsentScreen() -> Bool {
+        if readConsent().hasValidConsent { return false }
+        lock.lock()
+        let j = jurisdiction
+        lock.unlock()
+        guard let j else { return true }
+        return j.bannerRequired || j.consentModel == "opt-in"
+    }
+
+    /// Dernière juridiction reçue de GET /config.
+    public static var currentJurisdiction: Jurisdiction? {
+        lock.lock()
+        defer { lock.unlock() }
+        return jurisdiction
+    }
+
+    /// Carte pour `Analytics.setConsent` (Firebase, Consent Mode v2).
+    public static func googleConsentMap() -> [String: String] {
+        ConsentContract.toGoogleConsentMap(readConsent())
+    }
+
+    /// Prévenu à chaque changement de décision (choix, retrait, refus ATT).
+    /// Garder le jeton ; `removeChangeListener` pour arrêter.
+    @discardableResult
+    public static func addChangeListener(_ listener: @escaping (ConsentDecision) -> Void) -> UUID {
+        let id = UUID()
+        lock.lock()
+        listeners[id] = listener
+        lock.unlock()
+        return id
+    }
+
+    public static func removeChangeListener(_ id: UUID) {
+        lock.lock()
+        listeners[id] = nil
+        lock.unlock()
+    }
+
+    /// Pont WebView : script à injecter au début du document (WKUserScript,
+    /// `.atDocumentStart`) pour que la bannière web reconnaisse le choix fait
+    /// dans l'app et ne redemande pas. `nil` sans choix enregistré.
+    public static func webViewBootstrapScript() -> String? {
+        lock.lock()
+        let stored = defaults.string(forKey: ConsentContract.storageKey)
+        lock.unlock()
+        guard let stored,
+              let data = try? JSONSerialization.data(withJSONObject: [stored]),
+              let array = String(data: data, encoding: .utf8) else { return nil }
+        let literal = String(array.dropFirst().dropLast())
+        return """
+        (function(){try{var v=\(literal);localStorage.setItem('cookie_consent',v);\
+        document.cookie='cookie_consent='+encodeURIComponent(v)+'; path=/; max-age=34128000; SameSite=Lax'\
+        +(location.protocol==='https:'?'; Secure':'');}catch(e){}})();
+        """
     }
 
     /// GET /config : config_hash (re-consentement), modèle, textes.
-    public static func fetchRemoteConfig() async throws -> RemoteConfig {
+    /// `debugCountry` (ex. "DE", "US-CA") : géographie de test pour la QA,
+    /// comme ConsentDebugSettings de Google UMP. Ne jamais le livrer en prod.
+    public static func fetchRemoteConfig(debugCountry: String? = nil) async throws -> RemoteConfig {
         let (base, session) = transport()
-        guard let url = URL(string: "\(base)/config") else { throw URLError(.badURL) }
+        var components = URLComponents(string: "\(base)/config")
+        if let debugCountry {
+            components?.queryItems = [URLQueryItem(name: "debug_country", value: debugCountry.uppercased())]
+        }
+        guard let url = components?.url else { throw URLError(.badURL) }
         var request = URLRequest(url: url)
         request.timeoutInterval = 8
         let (data, response) = try await session.fcData(for: request)
@@ -118,8 +235,14 @@ public enum FlowConsent {
             throw URLError(.cannotParseResponse)
         }
         let hash = nonEmpty(json["config_hash"] as? String)
-        setRemoteConfigHash(hash)
-        return RemoteConfig(configHash: hash, consentModel: nonEmpty(json["consent_model"] as? String), raw: json)
+        let place = Jurisdiction(json: json["jurisdiction"] as? [String: Any])
+        setRemote(hash: hash, jurisdiction: place)
+        return RemoteConfig(
+            configHash: hash,
+            consentModel: nonEmpty(json["consent_model"] as? String),
+            jurisdiction: place,
+            raw: json
+        )
     }
 
     /// Doctrine ATT (figée en phase 0, règle dans FlowConsentCore) : le prompt
@@ -149,10 +272,18 @@ public enum FlowConsent {
             }
         }
         lock.unlock()
-        return readConsent()
+        return notify(readConsent())
     }
 
     // MARK: - Interne
+
+    private static func notify(_ decision: ConsentDecision) -> ConsentDecision {
+        lock.lock()
+        let current = Array(listeners.values)
+        lock.unlock()
+        for listener in current { listener(decision) }
+        return decision
+    }
 
     /// Verrouillage dans des aides synchrones : NSLock ne doit pas traverser
     /// un point de suspension (erreur en mode Swift 6).
@@ -162,10 +293,11 @@ public enum FlowConsent {
         return (workerUrl, session)
     }
 
-    private static func setRemoteConfigHash(_ hash: String?) {
+    private static func setRemote(hash: String?, jurisdiction place: Jurisdiction?) {
         lock.lock()
         defer { lock.unlock() }
         remoteConfigHash = hash
+        jurisdiction = place
     }
 
     /// Pseudonyme stable local (jamais l'IDFA), même rôle que le userId web.
