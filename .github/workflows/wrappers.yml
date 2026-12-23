@@ -22,7 +22,9 @@ jobs:
       - run: |
           git clone --quiet --depth 1 -b stable https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
-      - run: flutter pub get && flutter analyze && flutter test
+      # Infos only: `flutter/material.dart` is deprecated in favour of the
+      # material_ui package, which the Flutter versions we support do not have.
+      - run: flutter pub get && flutter analyze --no-fatal-infos && flutter test
         working-directory: flutter
       - name: Build an app that uses the plugin
         run: |
