@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "target": "ES2020", "module": "ESNext", "moduleResolution": "bundler", "jsx": "react",
+    "strict": true, "declaration": true, "skipLibCheck": true, "outDir": "lib", "rootDir": "src",
+    "types": ["react-native", "node"], "lib": ["ES2020"]
+  },
+  "include": ["src"]
+}

@@ -30,6 +30,13 @@ dependencies: [
 Targets: `FlowConsent` (iOS facade) and `FlowConsentCore` (pure-Swift contract
 engine).
 
+### Flutter and React Native
+
+`flutter/` (package `flowconsent`) and `react-native/` (package
+`@flowconsent/react-native`) wrap the native SDKs and add a ready-made consent
+screen in Dart / JSX. See their README. They embed a copy of the Swift sources:
+run `scripts/sync-wrappers.sh` after any change in `Sources/` (CI checks it).
+
 ## Modules
 
 - **`:core`** — engine for the consent contract v1, pure Kotlin/JVM, zero
