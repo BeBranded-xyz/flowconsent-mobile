@@ -1,0 +1,38 @@
+{
+  "name": "@flowconsent/react-native",
+  "version": "0.1.0",
+  "description": "FlowConsent for React Native: consent decision, proof of consent and a ready-made consent screen, on top of the native Android and iOS SDKs.",
+  "license": "MIT",
+  "homepage": "https://flowconsent.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BeBranded-xyz/flowconsent-mobile.git",
+    "directory": "react-native"
+  },
+  "keywords": ["react-native", "consent", "gdpr", "cmp", "privacy", "flowconsent"],
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "react-native": "./src/index.ts",
+  "files": ["src", "lib", "ios", "android/build.gradle", "android/src", "*.podspec", "LICENSE", "README.md"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": { "react": "*", "react-native": ">=0.76" },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0",
+    "react-native": "^0.89.0",
+    "typescript": "^5.9.0"
+  },
+  "codegenConfig": {
+    "name": "FlowConsentSpec",
+    "type": "modules",
+    "jsSrcsDir": "src",
+    "android": { "javaPackageName": "com.flowconsent.reactnative" },
+    "ios": { "modulesProvider": { "FlowConsent": "RCTFlowConsent" } }
+  },
+  "publishConfig": { "access": "public" }
+}
